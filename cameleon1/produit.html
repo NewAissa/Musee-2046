@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pièce exposée · Musée 2046</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar"><div>
+  <a class="home" href="index.html"><img src="assets/logo.png" alt="" width="56" height="56">← Musée 2046 · Salle du sport</a>
+  <span>Nuit de l'Info</span>
+  <nav id="products" aria-label="Choisir une pièce"></nav>
+  <details><summary>Profil et accessibilité</summary>
+    <div class="tools" role="group" aria-label="Profil et accessibilité">
+      <button id="level" aria-pressed="false">Mode expert</button>
+      <button id="calm" aria-pressed="false">Lecture épurée</button>
+      <button id="big" aria-pressed="false">Grand texte</button>
+      <button id="contrast" aria-pressed="false">Contraste élevé</button>
+      <button id="space" aria-pressed="false">Texte aéré</button>
+      <button id="speak" aria-pressed="false">Écouter</button>
+    </div>
+  </details>
+  <p id="cart" role="status">Panier de démonstration : vide</p>
+</div></header>
+<main id="contenu" tabindex="-1"></main>
+<p id="status" class="sr" role="status"></p>
+<script src="data.js"></script>
+<script src="avis.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musée 2046 · Salle du sport</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="museum">
+<a class="skip" href="#salle">Aller au contenu</a>
+<header class="topbar"><div>
+  <a class="home" href="index.html"><img src="assets/logo.png" alt="" width="56" height="56">Musée 2046</a>
+  <span>Nuit de l'Info</span>
+</div></header>
+<main id="salle">
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Musée des exploits de l'humanité, 2006-2046</p>
+      <h1>L'exploit du quotidien</h1>
+      <p class="lead">Se mettre en mouvement, réparer, durer. Dans la salle du sport, chaque objet raconte son histoire à sa façon.</p>
+      <p><a class="btn primary" href="#collection">Voir la collection</a> <a class="btn" href="#visite">Visite guidée</a></p>
+      <p><small>Visite imaginée depuis 2046. Le scénario du futur est une fiction.</small></p>
+    </div>
+    <img src="assets/logo.png" alt="Logo : un caméléon sportif" width="384" height="384">
+  </div>
+  <h2 id="collection">Collection permanente</h2>
+  <ul class="grid rooms">
+    <li><a href="produit.html?p=chaussettes"><svg viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M80 12h50v72l-45 45c-20 20-55-8-35-32l30-30z"/><path d="M80 32h50M80 48h50"/></svg><span>Pièce 1</span><strong>La chaussette</strong>Le petit objet du premier match.</a></li>
+    <li><a href="produit.html?p=velo"><svg viewBox="0 0 240 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><circle cx="52" cy="100" r="40"/><circle cx="188" cy="100" r="40"/><path d="M52 100 90 48h72l-46 52zM90 48l26 52M162 48l26 52M90 48l-5-16M72 32h26M162 48l-6-20h18"/></svg><span>Pièce 2</span><strong>Le vélo gravel</strong>La machine pour quitter la route.</a></li>
+  </ul>
+
+  <section aria-labelledby="visite">
+    <h2 id="visite">Visite guidée</h2>
+    <div id="step" aria-live="polite" tabindex="-1"></div>
+    <div class="choices"><button id="prev">Étape précédente</button><button id="next">Étape suivante</button><button id="read">Écouter l'étape</button></div>
+  </section>
+
+  <section aria-labelledby="temp">
+    <h2 id="temp">Exposition temporaire : faire durer</h2>
+    <p>Quel geste choisissez-vous pour 2046 ?</p>
+    <div class="choices" role="group" aria-labelledby="temp">
+      <button data-pledge="Réparer avant de remplacer.">Réparer</button>
+      <button data-pledge="Entretenir après chaque sortie.">Entretenir</button>
+      <button data-pledge="Transmettre ce que je n'utilise plus.">Transmettre</button>
+    </div>
+    <p id="pledge" role="status"></p>
+  </section>
+</main>
+<footer>Prototype réalisé pour le défi « Description Produit Caméléon ». Données produits issues des fichiers du défi.</footer>
+<script>
+const STEPS = [
+  ["2006 : le point de départ", "Notre voyage commence ici. L'exploit de cette salle : donner envie de bouger."],
+  ["2026 : deux objets très différents", "Une paire de chaussettes se choisit vite. Un vélo demande des réglages. Leurs fiches ne se ressemblent donc pas."],
+  ["2046 : le futur rêvé (fiction)", "Dans ce futur imaginé, chaque objet raconte comment l'entretenir et le transmettre."]
+];
+let i = 0;
+const $ = s => document.querySelector(s);
+function show() {
+  window.speechSynthesis?.cancel();
+  $("#step").innerHTML = `<h3>Étape ${i + 1} sur ${STEPS.length} : ${STEPS[i][0]}</h3><p>${STEPS[i][1]}</p>`;
+  $("#prev").disabled = i === 0; $("#next").disabled = i === STEPS.length - 1;
+}
+$("#prev").onclick = () => { i--; show(); if (i === 0) $("#next").focus(); };
+$("#next").onclick = () => { i++; show(); if (i === STEPS.length - 1) $("#prev").focus(); };
+$("#read").onclick = () => {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(STEPS[i].join(". ")); u.lang = "fr-FR"; speechSynthesis.speak(u);
+};
+document.querySelectorAll("[data-pledge]").forEach(b => b.onclick = () => $("#pledge").textContent = `Votre cartel : « ${b.dataset.pledge} »`);
+show();
+</script>
+</body>
+</html>
